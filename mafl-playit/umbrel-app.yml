@@ -4,9 +4,9 @@ storage:
   dataRoot: data
 category: networking
 name: Playit
-version: "2.1.0-umbrel.2"
+version: "2.1.0-umbrel.3"
 tagline: Share game servers without port forwarding
-icon: https://playit.gg/logo_computer.png
+icon: https://raw.githubusercontent.com/EnigmaEngien/MaFls-store/master/mafl-playit/icon.png
 description: >-
   Run a Playit agent with a small web dashboard on your Umbrel. Playit creates
   secure tunnels to your local game servers without router port forwarding.
@@ -36,9 +36,9 @@ port: 18888
 path: ""
 gallery: []
 releaseNotes: >-
-  Use host networking so existing 127.0.0.1 tunnel targets reach Crafty and
-  other game servers published on the Umbrel host. The dashboard remains bound
-  to loopback and accessible through Umbrel's authenticated app proxy only.
+  Add transparent padding around the desktop icon to prevent its artwork from
+  clipping at the sides. Host networking and persistent configuration remain
+  unchanged.
 dependencies: []
 submitter: MaFl
 submission: https://github.com/EnigmaEngien/MaFls-store
