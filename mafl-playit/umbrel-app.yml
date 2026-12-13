@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: networking
 name: Playit
-version: "2.1.0"
+version: "2.1.0-umbrel.2"
 tagline: Share game servers without port forwarding
 icon: https://playit.gg/logo_computer.png
 description: >-
@@ -18,10 +18,11 @@ description: >-
   upstream dashboard does not provide its own authentication.
 
 
-  For a game server published on the Umbrel host, set the tunnel's local target
-  to host.docker.internal and the server's TCP or UDP port. For another device,
-  use its LAN IP address. The original Playit tunnel address stays unchanged
-  when the existing agent configuration is migrated.
+  Host networking lets the agent reach Crafty and other game servers published
+  on your Umbrel through 127.0.0.1 and their normal TCP or UDP ports. For
+  example, use 127.0.0.1:25565 for Minecraft Java. For another device, use its
+  LAN IP address. The original Playit tunnel address stays unchanged when the
+  existing agent configuration is migrated.
 
 
   Migration from an existing Playit installation requires a separate backup and
@@ -35,9 +36,9 @@ port: 18888
 path: ""
 gallery: []
 releaseNotes: >-
-  Initial private Umbrel packaging of Playit 2.1.0, pinned to its verified
-  multi-architecture image digest. Includes persistent configuration storage,
-  Umbrel login protection and access to host-published tunnel targets.
+  Use host networking so existing 127.0.0.1 tunnel targets reach Crafty and
+  other game servers published on the Umbrel host. The dashboard remains bound
+  to loopback and accessible through Umbrel's authenticated app proxy only.
 dependencies: []
 submitter: MaFl
 submission: https://github.com/EnigmaEngien/MaFls-store

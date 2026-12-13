@@ -21,21 +21,24 @@ configuration in the Umbrel app-data directory, and supports amd64, arm64, and
 armv7 hosts.
 
 The web dashboard has no built-in authentication. **Keep Umbrel's app login
-protection enabled.** Do not expose port 18888 directly to the internet.
+protection enabled.** The dashboard binds only to the host's loopback address
+and is reachable through Umbrel's app proxy on port 18888. Host TCP port 8888
+must be free; do not expose either port directly to the internet.
 
 ### Connect a tunnel to a game server
 
-For a server published on the Umbrel host, set the tunnel's local target to:
+Playit uses host networking. For a server published on the Umbrel host, set the
+tunnel's local target to:
 
 ```text
-host.docker.internal:<game-server-port>
+127.0.0.1:<game-server-port>
 ```
 
 Use the correct protocol and port for the server, for example
-`host.docker.internal:25566` for a Minecraft Java server published on TCP 25566.
-For a server on another LAN device, use that device's IP address instead.
-`localhost` refers to the Playit container itself and will not reach the Umbrel
-host or another app container.
+`127.0.0.1:25565` for a Minecraft Java server published on TCP 25565. This
+reaches the Umbrel host directly, including Crafty's published ports, without
+container names or manual Docker-network changes. For a server on another LAN
+device, use that device's IP address instead.
 
 ## Migrating the existing Arcane Playit agent
 
@@ -54,7 +57,7 @@ app has been published to the store:
    `${APP_DATA_DIR}/data/config` directory, preserving file ownership and
    permissions. Do not copy the secret into this repository or chat output.
 6. Start the new app and update the tunnel target to the native Crafty server,
-   for example `host.docker.internal:25566`, using the correct protocol.
+   for example `127.0.0.1:25566`, using the correct protocol.
 7. Verify the web dashboard, agent connection, server status, and an external
    Playit client connection before declaring success.
 8. Only after a successful test and explicit approval, remove the old Arcane

@@ -2,21 +2,28 @@
 services:
   app_proxy:
     environment:
-      APP_HOST: mafl-playit_server_1
+      # Host networking shares the host's loopback interface with the agent.
+      # Umbrel's authenticated gateway reaches the dashboard there.
+      APP_HOST: 127.0.0.1
       APP_PORT: 8888
       APP_PROTOCOL: http
-      # The upstream dashboard has no authentication of its own.
-      # Keep Umbrel's login protection enabled, including for its API routes.
 
   server:
     image: wisdomsky/playit-docker-web:2.1.0@sha256:4e513d97bd4c9fe0d838477237d9dec1cbb1004e1962e23a3190acd0e7e0788a
+    network_mode: host
     init: true
     restart: unless-stopped
     environment:
       WEBUI_PORT: 8888
-    extra_hosts:
-      # Tunnel targets published on the Umbrel host, such as Crafty servers.
-      - host.docker.internal:host-gateway
+    # Keep the unauthenticated dashboard on loopback only. The Playit agent can
+    # then use 127.0.0.1 for Crafty and other host-published game servers,
+    # while the dashboard remains accessible only through Umbrel's app proxy.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        sed -i "s/app.listen(port, () =>/app.listen(port, '127.0.0.1', () =>/" /var/app/backend/app.js
+        exec bash /var/app/backend/entrypoint.sh
     volumes:
       # Includes config.json with the Playit agent secret; keep it private.
       - ${APP_DATA_DIR}/data/config:/config
