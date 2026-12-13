@@ -1,0 +1,22 @@
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: mafl-playit_server_1
+      APP_PORT: 8888
+      APP_PROTOCOL: http
+      # The upstream dashboard has no authentication of its own.
+      # Keep Umbrel's login protection enabled, including for its API routes.
+
+  server:
+    image: wisdomsky/playit-docker-web:2.1.0@sha256:4e513d97bd4c9fe0d838477237d9dec1cbb1004e1962e23a3190acd0e7e0788a
+    init: true
+    restart: unless-stopped
+    environment:
+      WEBUI_PORT: 8888
+    extra_hosts:
+      # Tunnel targets published on the Umbrel host, such as Crafty servers.
+      - host.docker.internal:host-gateway
+    volumes:
+      # Includes config.json with the Playit agent secret; keep it private.
+      - ${APP_DATA_DIR}/data/config:/config

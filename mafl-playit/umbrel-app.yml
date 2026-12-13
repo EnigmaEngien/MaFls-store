@@ -1,0 +1,43 @@
+manifestVersion: 1
+id: mafl-playit
+storage:
+  dataRoot: data
+category: networking
+name: Playit
+version: "2.1.0"
+tagline: Share game servers without port forwarding
+icon: https://playit.gg/logo_computer.png
+description: >-
+  Run a Playit agent with a small web dashboard on your Umbrel. Playit creates
+  secure tunnels to your local game servers without router port forwarding.
+
+
+  Use the dashboard to connect your Playit account and manage the agent. Its
+  configuration is stored persistently on your Umbrel. The dashboard is
+  protected by your Umbrel login; keep that protection enabled because the
+  upstream dashboard does not provide its own authentication.
+
+
+  For a game server published on the Umbrel host, set the tunnel's local target
+  to host.docker.internal and the server's TCP or UDP port. For another device,
+  use its LAN IP address. The original Playit tunnel address stays unchanged
+  when the existing agent configuration is migrated.
+
+
+  Migration from an existing Playit installation requires a separate backup and
+  configuration transfer. Installing this app alone does not move tunnels or
+  game servers. See the store README for the safe migration sequence.
+developer: WisdomSky and Playit
+website: https://playit.gg
+repo: https://github.com/WisdomSky/playit-docker-web
+support: https://github.com/WisdomSky/playit-docker-web/issues
+port: 18888
+path: ""
+gallery: []
+releaseNotes: >-
+  Initial private Umbrel packaging of Playit 2.1.0, pinned to its verified
+  multi-architecture image digest. Includes persistent configuration storage,
+  Umbrel login protection and access to host-published tunnel targets.
+dependencies: []
+submitter: MaFl
+submission: https://github.com/EnigmaEngien/MaFls-store

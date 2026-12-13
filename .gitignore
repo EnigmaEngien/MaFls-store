@@ -1,1 +1,9 @@
 .DS_Store
+
+# Local Agent Zero project metadata and credentials
+.a0proj/
+*.env
+!.env.example
+
+# Never commit migrated Playit configuration or runtime data
+mafl-playit/data/

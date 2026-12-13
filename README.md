@@ -1,17 +1,71 @@
-## Umbrel Community App Store Template
+# MaFl's Umbrel Community App Store
 
-This repository is a template to create an Umbrel Community App Store. These additional app stores allow developers to distribute applications without submitting to the [Official Umbrel App Store](https://github.com/getumbrel/umbrel-apps).
+A private Umbrel Community App Store maintained by MaFl. This repository contains
+app definitions only. **Never commit Playit secrets, passwords, game worlds,
+backups, or other private data.**
 
-## How to use:
+## Add the store to Umbrel
 
-1. Start by clicking the "Use this template" button located above.
-2. Assign an ID and name to your app store within the `umbrel-app-store.yml` file. This file specifies two important attributes:
-    - `id` - Acts as a unique prefix for every app within your Community App Store. You must start your application's ID with your app store's ID. For instance, in this template, the app store ID is `sparkles`, and there's an app named `hello world`. Consequently, the app's ID should be: `sparkles-hello-world`.
-    - `name` - This is the name of the Community App Store displayed in the umbrelOS UI.
-3. Change the name of the `sparkles-hello-world` folder to match your app's ID. The app ID is for you to decide. For example, if your app store ID is `whistles`, and your app is named My Video Downloader, you could set its app ID to `whistles-my-video-downloader`, and rename the folder accordingly.
-4. Next, enter your app's listing details in the `whistles-my-video-downloader/umbrel-app.yml`. These are displayed in the umbrelOS UI.
-5. Include the necessary Docker services in `whistles-my-video-downloader/docker-compose.yml`.
-6. That's it! Your Community App Store, featuring your unique app, is now set up and ready to go. To use your Community App Store, you can add its GitHub url the umbrelOS user interface as shown in the following demo:
+1. Commit and push the desired app definitions to the `master` branch.
+2. In umbrelOS, open **App Store → settings → Community App Stores → Add**.
+3. Add `https://github.com/EnigmaEngien/MaFls-store`.
+4. Open **Playit** from the **MaFl App Store** and install it.
 
+## Apps
 
-https://user-images.githubusercontent.com/10330103/197889452-e5cd7e96-3233-4a09-b475-94b754adc7a3.mp4
+### `mafl-playit`
+
+Packages `wisdomsky/playit-docker-web` 2.1.0 with a verified multi-architecture
+image digest. It runs the Playit agent and its setup dashboard, stores the agent
+configuration in the Umbrel app-data directory, and supports amd64, arm64, and
+armv7 hosts.
+
+The web dashboard has no built-in authentication. **Keep Umbrel's app login
+protection enabled.** Do not expose port 18888 directly to the internet.
+
+### Connect a tunnel to a game server
+
+For a server published on the Umbrel host, set the tunnel's local target to:
+
+```text
+host.docker.internal:<game-server-port>
+```
+
+Use the correct protocol and port for the server, for example
+`host.docker.internal:25566` for a Minecraft Java server published on TCP 25566.
+For a server on another LAN device, use that device's IP address instead.
+`localhost` refers to the Playit container itself and will not reach the Umbrel
+host or another app container.
+
+## Migrating the existing Arcane Playit agent
+
+Installing the app does **not** automatically migrate the existing tunnel.
+Perform the following as a separate, explicitly approved migration after the
+app has been published to the store:
+
+1. Inspect the current Arcane project and the native Crafty app. Check every
+   required game port for conflicts and record the tunnel's local target.
+2. Back up the complete Arcane Playit configuration volume and the native
+   Crafty data. Keep the old volume unchanged as a rollback copy.
+3. Stop **only** the old Arcane Playit service so two agents cannot run with the
+   same identity. Do not delete its volume.
+4. Install `mafl-playit`, then stop the new app before transferring data.
+5. Copy the existing `/config` content into the new app's persistent
+   `${APP_DATA_DIR}/data/config` directory, preserving file ownership and
+   permissions. Do not copy the secret into this repository or chat output.
+6. Start the new app and update the tunnel target to the native Crafty server,
+   for example `host.docker.internal:25566`, using the correct protocol.
+7. Verify the web dashboard, agent connection, server status, and an external
+   Playit client connection before declaring success.
+8. Only after a successful test and explicit approval, remove the old Arcane
+   Playit service. Keep its backup until rollback is no longer needed.
+
+Rollback: stop the new app, restore its original data directory if necessary,
+and start the unchanged old Arcane Playit service with its original volume.
+
+## Validation
+
+Before publishing changes, validate YAML syntax and Docker Compose rendering,
+check the `mafl-` app-ID prefix and proxy hostname, verify image tags/digests,
+and review the diff for secrets and unintended files. A repository validation
+is not a substitute for an installation and connectivity test on Umbrel.
