@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: networking
 name: Playit
-version: "2.1.0-umbrel.3"
+version: "2.1.0-umbrel.4"
 tagline: Share game servers without port forwarding
 icon: https://raw.githubusercontent.com/EnigmaEngien/MaFls-store/master/mafl-playit/icon.png
 description: >-
@@ -36,9 +36,9 @@ port: 18888
 path: ""
 gallery: []
 releaseNotes: >-
-  Add transparent padding around the desktop icon to prevent its artwork from
-  clipping at the sides. Host networking and persistent configuration remain
-  unchanged.
+  Add a pastel dark-blue background to the desktop icon while preserving its
+  padded, unclipped artwork. Host networking and persistent configuration
+  remain unchanged.
 dependencies: []
 submitter: MaFl
 submission: https://github.com/EnigmaEngien/MaFls-store
