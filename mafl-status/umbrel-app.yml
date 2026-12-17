@@ -1,0 +1,112 @@
+manifestVersion: 1
+id: mafl-status
+storage:
+  dataRoot: data
+category: networking
+name: MaFl Status
+version: "1.0.0"
+tagline: Crafty, Minecraft and Playit at a glance
+icon: https://raw.githubusercontent.com/EnigmaEngien/MaFls-store/master/mafl-status/icon.svg
+description: >-
+  Monitor Crafty, Minecraft and Playit from one lightweight, read-only dashboard.
+  See service availability, Minecraft player counts and an independent end-to-end
+  check of your public Playit tunnel.
+
+
+  The dashboard never starts, stops or changes other apps and requires no admin
+  credentials or Playit agent secrets. Umbrel login protection stays enabled.
+
+
+  The default targets work with the official Crafty app and the MaFl Playit app.
+  You can change targets, ports, TLS verification, timeouts and the refresh
+  interval in the app settings. Set your public Playit tunnel hostname and port
+  locally to enable the end-to-end tunnel check; it is unknown until configured.
+
+
+  Add the MaFl Status widget on your Umbrel home screen for four live status
+  cards: Crafty, Minecraft, Playit WebUI and the public tunnel.
+developer: MaFl
+website: https://github.com/EnigmaEngien/mafl-status
+repo: https://github.com/EnigmaEngien/mafl-status
+support: https://github.com/EnigmaEngien/mafl-status/issues
+port: 18889
+path: ""
+gallery: []
+releaseNotes: >-
+  Initial release of the read-only Crafty, Minecraft and Playit dashboard with
+  a four-stats Umbrel home-screen widget, configurable targets and bounded
+  network checks.
+dependencies: []
+widgets:
+  - id: status
+    type: four-stats
+    refresh: "30s"
+    endpoint: "server:8000/widgets/status"
+    link: ""
+    example:
+      type: four-stats
+      link: ""
+      items:
+        - title: Crafty
+          text: Online
+          subtext: WebUI
+        - title: Minecraft
+          text: 3/20
+          subtext: Spieler online
+        - title: Playit
+          text: Online
+          subtext: WebUI
+        - title: Tunnel
+          text: Online
+          subtext: End-to-End
+environment:
+  - name: CRAFTY_URL
+    services: [server]
+    default: https://crafty_server_1:8443
+    note: Crafty WebUI URL; self-signed certificates are accepted by default.
+  - name: PLAYIT_URL
+    services: [server]
+    default: http://host.docker.internal:18888
+    note: Authenticated Playit gateway URL; this only checks HTTP reachability.
+  - name: MINECRAFT_HOST
+    services: [server]
+    default: crafty_server_1
+    note: Minecraft Java hostname for the LAN status check.
+  - name: MINECRAFT_PORT
+    services: [server]
+    default: "25565"
+    note: Minecraft Java TCP port.
+  - name: PLAYIT_TUNNEL_HOST
+    services: [server]
+    default: ""
+    note: Public Playit tunnel hostname; required for the end-to-end tunnel check.
+  - name: PLAYIT_TUNNEL_PORT
+    services: [server]
+    default: "25565"
+    note: Public Playit tunnel TCP port.
+  - name: EXTRA_HTTP_TARGETS
+    services: [server]
+    default: ""
+    note: Optional additional targets, for example nas=NAS|http://nas_server_1:5000.
+  - name: WIDGET_REFRESH_SECONDS
+    services: [server]
+    default: "30"
+    note: Dashboard and widget refresh interval, from 5 to 3600 seconds.
+  - name: HTTP_TIMEOUT_SECONDS
+    services: [server]
+    default: "3"
+    note: Maximum duration of each HTTP check.
+  - name: PROTOCOL_TIMEOUT_SECONDS
+    services: [server]
+    default: "4"
+    note: Maximum duration of each Minecraft protocol check.
+  - name: CACHE_SECONDS
+    services: [server]
+    default: "10"
+    note: Status cache duration; set to 0 to disable caching.
+  - name: VERIFY_TLS
+    services: [server]
+    default: "false"
+    note: Set to true only when the target uses a trusted TLS certificate.
+submitter: MaFl
+submission: https://github.com/EnigmaEngien/mafl-status

@@ -7,3 +7,7 @@
 
 # Never commit migrated Playit configuration or runtime data
 mafl-playit/data/
+
+# MaFl Status runtime data; keep only the empty mount source directory
+mafl-status/data/config/*
+!mafl-status/data/config/.gitkeep

@@ -1,0 +1,41 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: mafl-status_server_1
+      APP_PORT: 8000
+      APP_PROTOCOL: http
+      # Keep Umbrel's login protection enabled for the dashboard.
+      # Umbrel fetches the read-only widget endpoint directly from the service.
+
+  server:
+    image: ghcr.io/enigmaengien/mafl-status:sha-fc002b5@sha256:de2dd1fcacbafa759286517f1581437dbd1ac8bf7067a5bfc0b68a7e5fb6ec95
+    init: true
+    restart: on-failure
+    environment:
+      CRAFTY_URL: https://crafty_server_1:8443
+      PLAYIT_URL: http://host.docker.internal:18888
+      MINECRAFT_HOST: crafty_server_1
+      MINECRAFT_PORT: 25565
+      # Set the public tunnel endpoint locally through Umbrel app settings.
+      PLAYIT_TUNNEL_HOST: ""
+      PLAYIT_TUNNEL_PORT: 25565
+      EXTRA_HTTP_TARGETS: ""
+      HTTP_TIMEOUT_SECONDS: 3
+      PROTOCOL_TIMEOUT_SECONDS: 4
+      CACHE_SECONDS: 10
+      WIDGET_REFRESH_SECONDS: 30
+      VERIFY_TLS: "false"
+      HTTP_MAX_BYTES: 65536
+      PROTOCOL_MAX_BYTES: 1048576
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      # Keep non-sensitive local dashboard configuration under app data.
+      - ${APP_DATA_DIR}/data/config:/config
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

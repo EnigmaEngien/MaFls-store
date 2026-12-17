@@ -40,6 +40,26 @@ reaches the Umbrel host directly, including Crafty's published ports, without
 container names or manual Docker-network changes. For a server on another LAN
 device, use that device's IP address instead.
 
+## MaFl Status
+
+`mafl-status` is a separate read-only dashboard and Umbrel widget for Crafty,
+Minecraft and Playit. Application code and multi-architecture container builds
+live in https://github.com/EnigmaEngien/mafl-status; this store contains only
+the Umbrel package and icon.
+
+The dashboard opens through Umbrel's authenticated app proxy on port 18889.
+The `MaFl Status` home-screen widget shows Crafty WebUI, Minecraft LAN status
+and player count, Playit WebUI, and the independently tested public tunnel.
+
+Default targets match the official Crafty app and `mafl-playit`. Change target
+addresses, ports, TLS verification, timeouts and refresh intervals in the app
+settings. Set `PLAYIT_TUNNEL_HOST` and `PLAYIT_TUNNEL_PORT` locally to enable
+the public end-to-end tunnel check; without them its state is `unknown`.
+
+The service performs read-only checks only. It needs no admin credentials,
+Playit agent secret, host networking, Docker socket, or Arcane installation.
+Never put credentials into `EXTRA_HTTP_TARGETS` or other app settings.
+
 ## Migrating the existing Arcane Playit agent
 
 Installing the app does **not** automatically migrate the existing tunnel.
