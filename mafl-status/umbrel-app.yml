@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: networking
 name: MaFl Status
-version: "1.0.0"
+version: "7b8b993"
 tagline: Crafty, Minecraft and Playit at a glance
 icon: https://raw.githubusercontent.com/EnigmaEngien/MaFls-store/master/mafl-status/icon.svg
 description: >-
@@ -24,18 +24,26 @@ description: >-
 
 
   Add the MaFl Status widget on your Umbrel home screen for four live status
-  cards: Crafty, Minecraft, Playit WebUI and the public tunnel.
+  cards: Crafty, Minecraft, Playit WebUI and the public tunnel. Separate Crafty
+  metrics and Playit status widgets are also available.
+
+
+  The protected settings page saves connection settings and an optional
+  read-only Crafty API token in this app's own data directory. Enter the unique
+  app password shown by Umbrel as the settings key. No secret is stored in this
+  package; without a Crafty token, unavailable metrics remain unknown.
 developer: MaFl
 website: https://github.com/EnigmaEngien/mafl-status
 repo: https://github.com/EnigmaEngien/mafl-status
 support: https://github.com/EnigmaEngien/mafl-status/issues
 port: 18889
 path: ""
+deterministicPassword: true
 gallery: []
 releaseNotes: >-
-  Initial release of the read-only Crafty, Minecraft and Playit dashboard with
-  a four-stats Umbrel home-screen widget, configurable targets and bounded
-  network checks.
+  Add protected persistent connection settings, optional read-only Crafty host
+  and server metrics, dedicated Crafty and Playit home-screen widgets, and an
+  improved responsive dashboard.
 dependencies: []
 widgets:
   - id: status
@@ -59,6 +67,45 @@ widgets:
         - title: Tunnel
           text: Online
           subtext: End-to-End
+  - id: crafty
+    type: four-stats
+    refresh: "30s"
+    endpoint: "server:8000/widgets/crafty"
+    link: ""
+    example:
+      type: four-stats
+      link: ""
+      items:
+        - title: Server
+          text: 2/3
+          subtext: läuft
+        - title: Spieler
+          text: "5"
+          subtext: online
+        - title: CPU
+          text: 12.3 %
+          subtext: Host (Crafty)
+        - title: RAM
+          text: 56.0 %
+          subtext: 2.2 GB / 4.0 GB
+  - id: playit
+    type: three-stats
+    refresh: "30s"
+    endpoint: "server:8000/widgets/playit"
+    link: ""
+    example:
+      type: three-stats
+      link: ""
+      items:
+        - icon: server
+          text: Online
+          subtext: Crafty
+        - icon: link
+          text: Unbekannt
+          subtext: Tunnel verbunden
+        - icon: globe
+          text: Online
+          subtext: Online
 environment:
   - name: CRAFTY_URL
     services: [server]

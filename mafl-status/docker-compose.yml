@@ -8,10 +8,16 @@ services:
       # Umbrel fetches the read-only widget endpoint directly from the service.
 
   server:
-    image: ghcr.io/enigmaengien/mafl-status:sha-fc002b5@sha256:de2dd1fcacbafa759286517f1581437dbd1ac8bf7067a5bfc0b68a7e5fb6ec95
+    image: ghcr.io/enigmaengien/mafl-status:sha-7b8b993@sha256:892917967d5785c664c8675dc854fad1d12041bbe76960ce70e2ee7c5263542d
     init: true
     restart: on-failure
+    # Umbrel prepares bind-mounted app-data directories for UID/GID 1000.
+    user: "1000:1000"
     environment:
+      # Umbrel displays this unique per-install value as the app password.
+      # The protected settings page uses it as its settings key.
+      MAFL_SETTINGS_KEY: "${APP_PASSWORD}"
+      MAFL_SETTINGS_FILE: /data/settings.json
       CRAFTY_URL: https://crafty_server_1:8443
       PLAYIT_URL: http://host.docker.internal:18888
       MINECRAFT_HOST: crafty_server_1
@@ -30,8 +36,8 @@ services:
     extra_hosts:
       - host.docker.internal:host-gateway
     volumes:
-      # Keep non-sensitive local dashboard configuration under app data.
-      - ${APP_DATA_DIR}/data/config:/config
+      # Persist protected connection settings in MaFl Status' own app data.
+      - ${APP_DATA_DIR}/data/config:/data
     read_only: true
     tmpfs:
       - /tmp:size=16m,noexec,nosuid

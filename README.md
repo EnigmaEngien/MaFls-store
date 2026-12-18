@@ -49,6 +49,7 @@ the Umbrel package and icon.
 The dashboard opens through Umbrel's authenticated app proxy on port 18889.
 The `MaFl Status` home-screen widget shows Crafty WebUI, Minecraft LAN status
 and player count, Playit WebUI, and the independently tested public tunnel.
+Separate widgets provide Crafty server/host metrics and dedicated Playit status.
 
 Default targets match the official Crafty app and `mafl-playit`. Change target
 addresses, ports, TLS verification, timeouts and refresh intervals in the app
@@ -58,3 +59,9 @@ the public end-to-end tunnel check; without them its state is `unknown`.
 The service performs read-only checks only. It needs no admin credentials,
 Playit agent secret, host networking, Docker socket, or Arcane installation.
 Never put credentials into `EXTRA_HTTP_TARGETS` or other app settings.
+
+The protected **Einstellungen** page stores connection settings in this app's
+own `${APP_DATA_DIR}/data/config` directory. Use the unique app password shown
+by Umbrel as the settings key. An optional read-only Crafty user API token can
+be entered there for server and host metrics; it is never part of this package.
+Without a token, unavailable Crafty metrics remain unknown.
