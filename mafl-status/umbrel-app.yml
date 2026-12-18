@@ -102,7 +102,7 @@ widgets:
           subtext: Crafty
         - icon: link
           text: Unbekannt
-          subtext: Tunnel verbunden
+          subtext: Tunnel
         - icon: globe
           text: Online
           subtext: Online
