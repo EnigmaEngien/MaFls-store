@@ -8,7 +8,7 @@ services:
       # Umbrel fetches the read-only widget endpoint directly from the service.
 
   server:
-    image: ghcr.io/enigmaengien/mafl-status:sha-7b8b993@sha256:892917967d5785c664c8675dc854fad1d12041bbe76960ce70e2ee7c5263542d
+    image: ghcr.io/enigmaengien/mafl-status:1.1.0@sha256:ca2edc0960dda45e915de237f80d7ad78de2092a415c73950e1ee8ef24e5a8bf
     init: true
     restart: on-failure
     # Umbrel prepares bind-mounted app-data directories for UID/GID 1000.

@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: networking
 name: Status
-version: "7b8b993"
+version: "1.1.0"
 tagline: Crafty, Minecraft and Playit at a glance
 icon: https://raw.githubusercontent.com/EnigmaEngien/MaFls-store/master/mafl-status/icon.svg
 description: >-
@@ -41,9 +41,9 @@ path: ""
 deterministicPassword: true
 gallery: []
 releaseNotes: >-
-  Add protected persistent connection settings, optional read-only Crafty host
-  and server metrics, dedicated Crafty and Playit home-screen widgets, and an
-  improved responsive dashboard.
+  Simplify the settings interface with neutral Serverstatus wording, remove
+  introductory copy and clarify the Umbrel app password used to unlock settings.
+  Existing configuration identifiers and settings behavior remain compatible.
 dependencies: []
 widgets:
   - id: status
