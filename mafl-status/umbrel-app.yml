@@ -3,7 +3,7 @@ id: mafl-status
 storage:
   dataRoot: data
 category: networking
-name: MaFl Status
+name: Status
 version: "7b8b993"
 tagline: Crafty, Minecraft and Playit at a glance
 icon: https://raw.githubusercontent.com/EnigmaEngien/MaFls-store/master/mafl-status/icon.svg
@@ -23,7 +23,7 @@ description: >-
   locally to enable the end-to-end tunnel check; it is unknown until configured.
 
 
-  Add the MaFl Status widget on your Umbrel home screen for four live status
+  Add the Status widget on your Umbrel home screen for four live status
   cards: Crafty, Minecraft, Playit WebUI and the public tunnel. Separate Crafty
   metrics and Playit status widgets are also available.
 

@@ -47,7 +47,7 @@ live in https://github.com/EnigmaEngien/mafl-status; this store contains only
 the Umbrel package and icon.
 
 The dashboard opens through Umbrel's authenticated app proxy on port 18889.
-The `MaFl Status` home-screen widget shows Crafty WebUI, Minecraft LAN status
+The `Status` home-screen widget shows Crafty WebUI, Minecraft LAN status
 and player count, Playit WebUI, and the independently tested public tunnel.
 Separate widgets provide Crafty server/host metrics and dedicated Playit status.
 
