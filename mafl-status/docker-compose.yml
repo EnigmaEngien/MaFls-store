@@ -8,7 +8,7 @@ services:
       # Umbrel fetches the read-only widget endpoint directly from the service.
 
   server:
-    image: ghcr.io/enigmaengien/mafl-status:1.1.0@sha256:ca2edc0960dda45e915de237f80d7ad78de2092a415c73950e1ee8ef24e5a8bf
+    image: ghcr.io/enigmaengien/mafl-status:1.2.0@sha256:56ee2303c8a53a8273044da4c58c1b6deeb53b72c39b09cfedc6badd05e2df50
     init: true
     restart: on-failure
     # Umbrel prepares bind-mounted app-data directories for UID/GID 1000.
@@ -22,9 +22,9 @@ services:
       PLAYIT_URL: http://host.docker.internal:18888
       MINECRAFT_HOST: crafty_server_1
       MINECRAFT_PORT: 25565
-      # Set the public tunnel endpoint locally through Umbrel app settings.
-      PLAYIT_TUNNEL_HOST: ""
-      PLAYIT_TUNNEL_PORT: 25565
+      # Public tunnel endpoints are configured locally through Umbrel app
+      # settings; the canonical format is a JSON array of host/port objects.
+      PLAYIT_TUNNELS: "[]"
       EXTRA_HTTP_TARGETS: ""
       HTTP_TIMEOUT_SECONDS: 3
       PROTOCOL_TIMEOUT_SECONDS: 4

@@ -4,13 +4,13 @@ storage:
   dataRoot: data
 category: networking
 name: Status
-version: "1.1.0"
+version: "1.2.0"
 tagline: Crafty, Minecraft and Playit at a glance
 icon: https://raw.githubusercontent.com/EnigmaEngien/MaFls-store/master/mafl-status/icon.svg
 description: >-
-  Monitor Crafty, Minecraft and Playit from one lightweight, read-only dashboard.
-  See service availability, Minecraft player counts and an independent end-to-end
-  check of your public Playit tunnel.
+  Monitor Crafty, Minecraft, Playit and your public Playit tunnels from one
+  lightweight, read-only dashboard. See service availability and an independent
+  end-to-end check of every configured public tunnel.
 
 
   The dashboard never starts, stops or changes other apps and requires no admin
@@ -19,13 +19,13 @@ description: >-
 
   The default targets work with the official Crafty app and the MaFl Playit app.
   You can change targets, ports, TLS verification, timeouts and the refresh
-  interval in the app settings. Set your public Playit tunnel hostname and port
-  locally to enable the end-to-end tunnel check; it is unknown until configured.
+  interval in the app settings. Configure one or more public Playit tunnel
+  endpoints locally to enable the independent end-to-end tunnel checks.
 
 
   Add the Status widget on your Umbrel home screen for four live status
-  cards: Crafty, Minecraft, Playit WebUI and the public tunnel. Separate Crafty
-  metrics and Playit status widgets are also available.
+  cards: Crafty, Minecraft, Playit WebUI and the overall tunnel reachability.
+  Separate Crafty metrics and Playit status widgets are also available.
 
 
   The protected settings page saves connection settings and an optional
@@ -41,9 +41,10 @@ path: ""
 deterministicPassword: true
 gallery: []
 releaseNotes: >-
-  Simplify the settings interface with neutral Serverstatus wording, remove
-  introductory copy and clarify the Umbrel app password used to unlock settings.
-  Existing configuration identifiers and settings behavior remain compatible.
+  Add multiple public Playit tunnels with independent end-to-end checks, an
+  online/total tunnel ratio in the Playit widget and simplified binary Online
+  or Offline statuses in the status and Playit widgets. Existing single-tunnel
+  settings migrate safely.
 dependencies: []
 widgets:
   - id: status
@@ -59,12 +60,12 @@ widgets:
           text: Online
           subtext: WebUI
         - title: Minecraft
-          text: 3/20
-          subtext: Spieler online
+          text: Online
+          subtext: LAN
         - title: Playit
           text: Online
           subtext: WebUI
-        - title: Tunnel
+        - title: Tunnels
           text: Online
           subtext: End-to-End
   - id: crafty
@@ -101,11 +102,11 @@ widgets:
           text: Online
           subtext: Crafty
         - icon: link
-          text: Unbekannt
-          subtext: Tunnel
+          text: 2/3
+          subtext: Tunnels
         - icon: globe
           text: Online
-          subtext: Online
+          subtext: Playit
 environment:
   - name: CRAFTY_URL
     services: [server]
@@ -123,14 +124,10 @@ environment:
     services: [server]
     default: "25565"
     note: Minecraft Java TCP port.
-  - name: PLAYIT_TUNNEL_HOST
+  - name: PLAYIT_TUNNELS
     services: [server]
-    default: ""
-    note: Public Playit tunnel hostname; required for the end-to-end tunnel check.
-  - name: PLAYIT_TUNNEL_PORT
-    services: [server]
-    default: "25565"
-    note: Public Playit tunnel TCP port.
+    default: "[]"
+    note: 'Public tunnel endpoints as a JSON array of host/port objects, for example [{"host":"tunnel-one.example","port":25565}]; also editable in the protected app settings.'
   - name: EXTRA_HTTP_TARGETS
     services: [server]
     default: ""

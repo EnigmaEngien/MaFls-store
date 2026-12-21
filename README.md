@@ -47,14 +47,14 @@ live in https://github.com/EnigmaEngien/mafl-status; this store contains only
 the Umbrel package and icon.
 
 The dashboard opens through Umbrel's authenticated app proxy on port 18889.
-The `Status` home-screen widget shows Crafty WebUI, Minecraft LAN status
-and player count, Playit WebUI, and the independently tested public tunnel.
+The `Status` home-screen widget shows Crafty WebUI, Minecraft LAN status,
+Playit WebUI, and the overall reachability of the configured public tunnels.
 Separate widgets provide Crafty server/host metrics and dedicated Playit status.
 
 Default targets match the official Crafty app and `mafl-playit`. Change target
 addresses, ports, TLS verification, timeouts and refresh intervals in the app
-settings. Set `PLAYIT_TUNNEL_HOST` and `PLAYIT_TUNNEL_PORT` locally to enable
-the public end-to-end tunnel check; without them its state is `unknown`.
+settings. Configure one or more public tunnel endpoints with `PLAYIT_TUNNELS`
+or in the protected settings to enable the independent end-to-end checks.
 
 The service performs read-only checks only. It needs no admin credentials,
 Playit agent secret, host networking, Docker socket, or Arcane installation.
